@@ -256,7 +256,7 @@ return view.extend({
 		var root = E('div', {}, [
 			E('h2', {}, _('面板 LED')),
 			E('div', { 'class': 'cbi-section-descr' },
-				_('本机型 14 颗面板灯挂在 PCA9555（i2c 2-0020）上，另有电源灯在 SoC GPIO35。') + ' ' +
+				_('本机型 14 颗面板灯挂在 PCA9555（I²C GPIO 扩展）上，另有电源灯在 SoC GPIO35。') + ' ' +
 				_('守护 %s 在用户态按语义下发状态。').format(running ? _('运行中') : _('未运行'))),
 			actions,
 			ponCard,

@@ -401,6 +401,12 @@ load_config() {
 
 tick() {
 	load_config
+	# enabled=0：暂停接管，业务灯熄灭只留电源/系统灯；改回 1 后下一 tick 自动恢复
+	if [ "$ENABLED" != 1 ]; then
+		set -- "$RUN_DIR"/*
+		[ -e "$1" ] && stop_apply
+		return 0
+	fi
 	collect_state
 	NOW=$(date +%s)
 	for _n in $LED_LIST; do
@@ -480,7 +486,7 @@ case "$1" in
 		load_config
 		collect_state
 		printf 'light=%s sync=%s registered=%s rx=%s onu=%s\n' \
-			"$HAS_LIGHT" "$SYNC" "$REGISTERED" "$(field rx_power_dbm)" "$(field onu_state)"
+			"$HAS_LIGHT" "$SYNC" "$REGISTERED" "$_rx" "$(field onu_state)"
 		;;
 	spec)
 		# name|sysfs|rule|说明|脚位|中文名，rpcd 后端与页面共用，避免映射漂移。
